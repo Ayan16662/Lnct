@@ -1,0 +1,21 @@
+{
+  "name": "gramsehat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GramSehat — AI-powered rural healthcare assistant",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "npm run dev",
+    "start:prod": "npm run build && cross-env NODE_ENV=production SERVE_CLIENT=true npm start --prefix server",
+    "build": "npm run build --prefix client",
+    "build:prod": "npm run build --prefix client",
+    "seed": "npm run seed --prefix server",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3"
+  }
+}

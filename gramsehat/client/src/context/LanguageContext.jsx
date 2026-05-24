@@ -1,0 +1,146 @@
+import { createContext, useContext, useState } from 'react';
+
+const LanguageContext = createContext(null);
+
+const translations = {
+  en: {
+    appName: 'GramSehat',
+    tagline: 'AI-Powered Rural Healthcare',
+    login: 'Login',
+    logout: 'Logout',
+    ashaLogin: 'ASHA Worker',
+    doctorLogin: 'Doctor',
+    adminLogin: 'Admin',
+    phone: 'Phone Number',
+    pin: 'PIN',
+    email: 'Email',
+    password: 'Password',
+    newPatient: 'New Patient',
+    todayPatients: "Today's Patients",
+    syncStatus: 'Sync Status',
+    online: 'Online',
+    offline: 'Offline',
+    pendingSync: 'Pending Sync',
+    patientName: 'Patient Name',
+    age: 'Age',
+    gender: 'Gender',
+    male: 'Male',
+    female: 'Female',
+    other: 'Other',
+    village: 'Village',
+    symptoms: 'Symptoms',
+    duration: 'Duration (days)',
+    voiceInput: 'Voice Input (Hindi)',
+    cameraVitals: 'Camera Vitals Scan',
+    submitTriage: 'Submit & AI Triage',
+    triageResult: 'Triage Result',
+    reason: 'Reason',
+    recommendedAction: 'Recommended Action',
+    possibleCondition: 'Possible Condition',
+    saveRecord: 'Save to Record',
+    shareDoctor: 'Share with Doctor',
+    green: 'GREEN - Home Care',
+    yellow: 'YELLOW - Visit PHC',
+    red: 'RED - Emergency',
+    screeningEstimate: 'Screening Estimate (Demo)',
+    scanning: 'Scanning...',
+    patientList: 'Patient List',
+    outbreakAlerts: 'Outbreak Alerts',
+    districtOverview: 'District Overview',
+    totalPatients: 'Total Patients',
+    ashasActive: 'ASHA Workers Active',
+    outbreaks: 'Active Outbreaks',
+    villagePerformance: 'Village Performance',
+    alertLevel: 'Alert Level',
+    affectedCount: 'Affected Patients',
+    actionRecommendations: 'Action Recommendations',
+    noPatients: 'No patients today',
+    loading: 'Loading...',
+    back: 'Back',
+    history: 'Patient History',
+    watch: 'WATCH',
+    warning: 'WARNING',
+    danger: 'DANGER',
+    none: 'NONE',
+  },
+  hi: {
+    appName: 'ग्रामसेहत',
+    tagline: 'AI संचालित ग्रामीण स्वास्थ्य',
+    login: 'लॉगिन',
+    logout: 'लॉगआउट',
+    ashaLogin: 'ASHA कार्यकर्ता',
+    doctorLogin: 'डॉक्टर',
+    adminLogin: 'प्रशासक',
+    phone: 'फोन नंबर',
+    pin: 'पिन',
+    email: 'ईमेल',
+    password: 'पासवर्ड',
+    newPatient: 'नया मरीज',
+    todayPatients: 'आज के मरीज',
+    syncStatus: 'सिंक स्थिति',
+    online: 'ऑनलाइन',
+    offline: 'ऑफलाइन',
+    pendingSync: 'लंबित सिंक',
+    patientName: 'मरीज का नाम',
+    age: 'उम्र',
+    gender: 'लिंग',
+    male: 'पुरुष',
+    female: 'महिला',
+    other: 'अन्य',
+    village: 'गांव',
+    symptoms: 'लक्षण',
+    duration: 'अवधि (दिन)',
+    voiceInput: 'आवाज़ इनपुट (हिंदी)',
+    cameraVitals: 'कैमरा वाइटल स्कैन',
+    submitTriage: 'जमा करें और AI ट्राइएज',
+    triageResult: 'ट्राइएज परिणाम',
+    reason: 'कारण',
+    recommendedAction: 'अनुशंसित कार्रवाई',
+    possibleCondition: 'संभावित बीमारी',
+    saveRecord: 'रिकॉर्ड में सहेजें',
+    shareDoctor: 'डॉक्टर के साथ साझा करें',
+    green: 'हरा - घर पर देखभाल',
+    yellow: 'पीला - PHC जाएं',
+    red: 'लाल - आपातकाल',
+    screeningEstimate: 'स्क्रीनिंग अनुमान (डेमो)',
+    scanning: 'स्कैन हो रहा है...',
+    patientList: 'मरीज सूची',
+    outbreakAlerts: 'प्रकोप अलर्ट',
+    districtOverview: 'जिला अवलोकन',
+    totalPatients: 'कुल मरीज',
+    ashasActive: 'सक्रिय ASHA',
+    outbreaks: 'सक्रिय प्रकोप',
+    villagePerformance: 'गांव प्रदर्शन',
+    alertLevel: 'अलर्ट स्तर',
+    affectedCount: 'प्रभावित मरीज',
+    actionRecommendations: 'कार्रवाई सिफारिशें',
+    noPatients: 'आज कोई मरीज नहीं',
+    loading: 'लोड हो रहा है...',
+    back: 'वापस',
+    history: 'मरीज इतिहास',
+    watch: 'निगरानी',
+    warning: 'चेतावनी',
+    danger: 'खतरा',
+    none: 'कोई नहीं',
+  },
+};
+
+export function LanguageProvider({ children }) {
+  const [lang, setLang] = useState(() => localStorage.getItem('gramsehat_lang') || 'hi');
+
+  const toggleLang = () => {
+    const newLang = lang === 'hi' ? 'en' : 'hi';
+    setLang(newLang);
+    localStorage.setItem('gramsehat_lang', newLang);
+  };
+
+  const t = (key) => translations[lang][key] || key;
+
+  return (
+    <LanguageContext.Provider value={{ lang, toggleLang, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export const useLanguage = () => useContext(LanguageContext);

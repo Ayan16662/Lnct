@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      SERVE_CLIENT: "true"
+      DEMO_MODE: "true"
+      JWT_SECRET: local_docker_secret
+      MONGODB_URI: ${MONGODB_URI:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_SERVICE_URL: http://ai:5001
+    depends_on:
+      - ai
+
+  ai:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_PORT: 5001
